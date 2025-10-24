@@ -1,0 +1,4 @@
+textual>=0.38.1
+psutil>=5.9.0
+pyparted>=3.12.0
+rich>=13.6.0

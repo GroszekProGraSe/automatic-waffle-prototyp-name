@@ -1,0 +1,47 @@
+{
+    "default_formats": {
+        "fat32": {
+            "label": "FAT32",
+            "command": "mkfs.vfat -F 32"
+        },
+        "ntfs": {
+            "label": "NTFS",
+            "command": "mkfs.ntfs -f"
+        },
+        "ext4": {
+            "label": "ext4",
+            "command": "mkfs.ext4"
+        }
+    },
+    "iso_paths": {
+        "default_iso_dir": "~/Downloads"
+    },
+    "partition_layouts": {
+        "single": {
+            "description": "Jedna partycja na ca\u0142e urz\u0105dzenie",
+            "type": "primary",
+            "format": "fat32"
+        },
+        "dual_boot": {
+            "description": "Dwie partycje (system + dane)",
+            "partitions": [
+                {
+                    "size": "4G",
+                    "type": "primary",
+                    "format": "fat32",
+                    "bootable": true
+                },
+                {
+                    "size": "max",
+                    "type": "primary",
+                    "format": "ntfs"
+                }
+            ]
+        }
+    },
+    "safety_checks": {
+        "min_size": "512M",
+        "confirm_format": true,
+        "backup_partition_table": true
+    }
+}
